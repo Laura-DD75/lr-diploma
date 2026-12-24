@@ -1,0 +1,9 @@
+# Dokumentacija diplomske naloge
+Dispozicija*.pdf
+
+# Posnetki zaslona v glavni mapi
+/Posnetek zaslona*
+
+# Sistemske datoteke
+Thumbs.db
+.DS_Store

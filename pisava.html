@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pisava | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <script>
+
+        window.addEventListener("pagereveal", (event) => {
+
+            const transition = event.viewTransition;
+
+            if (!transition) {
+                return;
+            }
+
+            const panels =
+                document.querySelector(".transition-panels");
+
+            if (!panels) {
+                return;
+            }
+
+            panels.classList.add("api-transition");
+
+            transition.finished
+                .catch(() => {
+                    // Prehod je bil prekinjen.
+                })
+                .finally(() => {
+
+                    panels.classList.remove("api-transition");
+
+                });
+
+        });
+
+    </script>
+
+
+    <script src="script.js" defer></script>
+    <script src="pisava.js" defer></script>
+
+</head>
+
+<body class="project-page page-font">
+
+    <div class="transition-panels" aria-hidden="true">
+
+        <div class="panel"></div>
+        <div class="panel"></div>
+        <div class="panel"></div>
+        <div class="panel"></div>
+
+    </div>
+
+    <!-- GLAVA SPLETNEGA MESTA -->
+
+    <header class="site-header">
+
+        <a href="index.html#domov" class="brand" aria-label="Domov">
+
+            <img src="slike/Logo.svg" alt="">
+
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Odpri meni" aria-expanded="false"
+            aria-controls="main-navigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="main-nav" id="main-navigation" aria-label="Glavna navigacija">
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="index.html#domov" class="nav-link">DOMOV</a>
+                </li>
+
+                <li>
+                    <a href="index.html#o-meni" class="nav-link">O MENI</a>
+                </li>
+
+                <li class="nav-dropdown">
+
+                    <a href="index.html#projekti" class="nav-link">
+
+                        PROJEKTI
+
+                        <svg class="dropdown-arrow" viewBox="0 0 16 16" aria-hidden="true">
+
+                            <path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" />
+
+                        </svg>
+
+                    </a>
+
+                    <ul class="dropdown-menu" id="projects-menu">
+
+                        <li>
+                            <a href="python.html" class="project-python">
+                                PYTHON
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="3d.html" class="project-3d">
+                                3D
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="pisava.html" class="project-font" aria-current="page">
+                                PISAVA
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+
+                <li>
+                    <a href="index.html#galerija" class="nav-link">GALERIJA</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- VSEBINA PROJEKTA -->
+
+    <!-- VSEBINA PROJEKTA -->
+
+    <main class="project-main">
+
+        <section class="project-layout" aria-labelledby="project-title">
+
+            <h1 class="project-title" id="project-title">
+                TIPOGRAFIJA
+            </h1>
+
+            <div class="project-demo">
+
+                <div class="font-tester">
+
+                    <!-- PRIKAZ PISAVE -->
+                    <div class="font-preview">
+                        <p id="font-preview-text">RACKET</p>
+                    </div>
+
+                    <!-- KONTROLNIKI -->
+                    <div class="font-controls">
+
+                        <div class="font-input-group">
+                            <label for="font-input">Vnesi svoje besedilo</label>
+
+                            <input type="text" id="font-input" value="racket" maxlength="100" autocomplete="off"
+                                spellcheck="false">
+                        </div>
+
+                        <div class="font-size-group">
+
+                            <div class="font-size-label">
+                                <label for="font-size">Velikost pisave</label>
+
+                                <output id="font-size-value" for="font-size">48 px</output>
+                            </div>
+
+                            <input type="range" id="font-size" min="16" max="100" value="48" step="1">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <p>
+                    Oblikovanje avtorske pisave po navdihu
+                    filma Rdeče rakete.
+                </p>
+
+                <p class="project-tools">
+                    ILLUSTRATOR / GLYPHS
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PROJEKTNA NAVIGACIJA -->
+
+    <footer class="project-footer">
+
+        <nav class="project-navigation" aria-label="Navigacija med projekti">
+
+            <a href="3d.html" class="project-prev project-3d">
+
+                <span aria-hidden="true">←</span>
+                3D OBLIKOVANJE
+
+            </a>
+
+            <a href="python.html" class="project-next project-python">
+
+                IGRA VISLICE
+                <span aria-hidden="true">→</span>
+
+            </a>
+
+        </nav>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <script>
+
+        window.addEventListener("pagereveal", (event) => {
+
+            const transition = event.viewTransition;
+
+            if (!transition) {
+                return;
+            }
+
+            const panels =
+                document.querySelector(".transition-panels");
+
+            if (!panels) {
+                return;
+            }
+
+            panels.classList.add("api-transition");
+
+            transition.finished
+                .catch(() => {
+                    // Prehod je bil prekinjen.
+                })
+                .finally(() => {
+
+                    panels.classList.remove("api-transition");
+
+                });
+
+        });
+
+    </script>
+
+    <script src="script.js" defer></script>
+    <script src="vislice.js" defer></script>
+
+</head>
+
+<body class="project-page page-python">
+    <div class="transition-panels" aria-hidden="true">
+
+        <div class="panel"></div>
+        <div class="panel"></div>
+        <div class="panel"></div>
+        <div class="panel"></div>
+
+    </div>
+
+    <!-- GLAVA SPLETNEGA MESTA -->
+
+    <header class="site-header">
+
+        <a href="index.html#domov" class="brand" aria-label="Domov">
+
+            <img src="slike/Logo.svg" alt="">
+
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Odpri meni" aria-expanded="false"
+            aria-controls="main-navigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="main-nav" id="main-navigation" aria-label="Glavna navigacija">
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="index.html#domov" class="nav-link">DOMOV</a>
+                </li>
+
+                <li>
+                    <a href="index.html#o-meni" class="nav-link">O MENI</a>
+                </li>
+
+                <li class="nav-dropdown">
+
+                    <a href="index.html#projekti" class="nav-link">
+
+                        PROJEKTI
+
+                        <svg class="dropdown-arrow" viewBox="0 0 16 16" aria-hidden="true">
+
+                            <path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" />
+
+                        </svg>
+
+                    </a>
+
+                    <ul class="dropdown-menu" id="projects-menu">
+
+                        <li>
+                            <a href="python.html" class="project-python" aria-current="page">
+                                PYTHON
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="3d.html" class="project-3d">
+                                3D
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="pisava.html" class="project-font">
+                                PISAVA
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+
+                <li>
+                    <a href="index.html#galerija" class="nav-link">GALERIJA</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- VSEBINA PROJEKTA -->
+
+    <!-- VSEBINA PROJEKTA -->
+
+    <main class="project-main">
+
+        <section class="project-layout" aria-labelledby="project-title">
+
+            <h1 class="project-title" id="project-title">
+                IGRA VISLICE
+            </h1>
+
+            <div class="project-demo">
+
+                <div class="hangman-game" id="hangman-game">
+
+                    <!-- STANJE IGRE -->
+
+                    <div class="game-stats">
+
+                        <p>
+                            Št. življenj:
+                            <span id="game-lives">6</span>
+                        </p>
+
+                        <p>
+                            Preostali čas:
+                            <span id="game-timer">90</span> s
+                        </p>
+
+                    </div>
+
+
+                    <!-- GRAFIKA VISLIC -->
+
+                    <img id="hangman-image" class="hangman-image" src="slike/vislice/vislice0.webp"
+                        alt="Začetna faza vislic">
+
+
+                    <!-- SKRITA BESEDA -->
+
+                    <p id="game-word" class="game-word">
+                        _ _ _ _ _ _ _
+                    </p>
+
+
+                    <!-- UGIBANE ČRKE -->
+
+                    <p class="game-guesses">
+                        Uganjene črke:
+                        <span id="game-guesses">—</span>
+                    </p>
+
+
+                    <!-- VNOS ČRKE -->
+
+                    <div class="game-input">
+
+                        <label for="game-letter">
+                            Vnesi črko
+                        </label>
+
+                        <input type="text" id="game-letter" maxlength="1" autocomplete="off" autocapitalize="off"
+                            spellcheck="false" disabled>
+
+                    </div>
+
+
+                    <!-- SPOROČILO IGRE -->
+
+                    <p id="game-message" class="game-message" role="status"></p>
+
+
+                    <!-- UPRAVLJANJE IGRE -->
+
+                    <div class="game-controls">
+
+                        <button type="button" id="game-start" class="project-button">
+                            ZAČNI IGRO
+                        </button>
+
+                        <button type="button" id="game-restart" class="project-button" aria-label="Ponovno začni igro"
+                            disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 12a9 9 0 1 1 9 9" />
+                                <path d="M3 4v8h8" />
+                            </svg>
+                        </button>
+
+                    </div>
+                </div>
+
+                <video class="hangman-preview" autoplay loop muted playsinline controls
+                    aria-label="Prikaz delovanja igre Vislice">
+
+                    <source src="slike/video.mp4" type="video/mp4">
+
+                </video>
+            </div>
+
+            <div class="project-info">
+
+                <p>
+                    Besedna igra Vislice, prvotno izdelana
+                    v programskem jeziku Python in prilagojena
+                    za izvajanje v spletnem brskalniku.
+                </p>
+
+                <p class="project-tools">
+                    PYTHON / JAVASCRIPT
+                </p>
+
+                <a href="https://github.com/" class="project-button" target="_blank" rel="noopener noreferrer">
+                    PYTHON KODA
+
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PROJEKTNA NAVIGACIJA -->
+
+    <footer class="project-footer">
+
+        <nav class="project-navigation" aria-label="Navigacija med projekti">
+
+            <a href="pisava.html" class="project-prev project-font">
+
+                <span aria-hidden="true">←</span>
+                TIPOGRAFIJA
+
+            </a>
+
+            <a href="3d.html" class="project-next project-3d">
+
+                3D OBLIKOVANJE
+                <span aria-hidden="true">→</span>
+
+            </a>
+
+        </nav>
+
+    </footer>
+
+</body>
+
+</html>
