@@ -35,8 +35,27 @@
         --font-heading: "Special Gothic Expanded One", sans-serif;
         --font-body: Arial, sans-serif;
 
-        /* Odzivni razmiki */
-        --page-padding: clamp(1rem, 4vw, 5rem);
+       /* GLOBALNI ODMIKI */
+
+        --page-padding: clamp(1.25rem, 4vw, 5rem);
+
+       /* SISTEM RAZMIKOV */
+
+        --space-xs: 0.5rem;
+        --space-sm: 1rem;
+        --space-md: 1.5rem;
+        --space-lg: 2rem;
+        --space-xl: 3rem;
+        --space-xxl: 4rem;
+
+      /* NAVPIČNI ODMIKI SEKCIJ */
+
+        --section-spacing: clamp(3rem, 6vw, 7rem);
+
+      /* NAJVEČJA ŠIRINA VSEBINE */
+
+        --content-width: 1440px;
+
         --nav-gap: clamp(1rem, 2vw, 2.5rem);
 
         /* ČASOVNE NASTAVITVE UVODNE ANIMACIJE */
@@ -211,7 +230,7 @@
         .nav-list {
             display: flex;
             align-items: center;
-            gap: var(--nav-gap);
+            gap: clamp(var(--space-sm), 2vw, var(--space-lg));
             list-style: none;
         }
 
@@ -453,7 +472,7 @@
             display: none;
             flex-direction: column;
 
-            padding: 2rem var(--page-padding);
+            padding: var(--space-lg) var(--page-padding);
             background-color: var(--color-black);
 
             overflow-y: auto;
@@ -461,7 +480,7 @@
             .nav-list {
                 flex-direction: column;
                 align-items: center;
-                gap: 1.5rem;
+                gap: clamp(var(--space-sm), 3svh, var(--space-md));
 
                 margin-block: auto;
             }
@@ -685,7 +704,7 @@
         }
     }
 
-
+    /*O meni */
     #o-meni,
     #projekti {
         padding-block: clamp(3rem, 6vw, 7rem);
@@ -733,8 +752,6 @@
         }
 
 
-
-
         .about-text {
 
             font-size: clamp(1rem, 1.8vw, 1.75rem);
@@ -752,7 +769,10 @@
 
         @media (width <=768px) {
 
-            min-height: auto;
+            min-height: calc(100svh - var(--header-height));
+            padding-block: var(--space-lg);
+            align-items: start;
+            margin-block-start: -15svh;
 
             .about-layout {
                 grid-template-columns: 1fr;
@@ -2264,10 +2284,17 @@
         }
     }
 
+    /* KRAJŠI PREHOD NA MOBILNIH NAPRAVAH */
+
+  @media (width <= 768px) {
+    @supports (animation-timeline: view()) and
+      (animation-range: contain 0% contain 100%) {
+      #domov {
+        min-height: 175svh;
+      }
+    }
+  }
 }
-
-
-
 
 
 @layer animations {
